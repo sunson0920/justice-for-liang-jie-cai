@@ -313,7 +313,13 @@ section,footer{position:relative;overflow-x:clip}
 #alts{display:flex;gap:12px;justify-content:center;margin-top:12px}
 #alts a{color:var(--gold2);font-size:14px}
 .chart{padding:0 0 110px;background:#050505}
-.chart iframe{width:100%;height:560px;border:1px solid rgba(240,185,11,.3);border-radius:18px;background:#0a0a0b}
+.chart{padding:40px 0 110px}
+.chartbox{position:relative;padding:10px;border-radius:26px;background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.015));border:1px solid rgba(240,185,11,.55);box-shadow:0 0 0 1px rgba(240,185,11,.12) inset,0 30px 80px rgba(0,0,0,.6),0 0 60px rgba(240,185,11,.28)}
+.charthd{display:flex;align-items:center;gap:10px;padding:6px 10px 12px;font:700 11px/1 var(--M);letter-spacing:.16em;color:#cdb980}
+.charthd b{color:#FCD535}.charthd .ca-mini{margin-left:auto;font-family:var(--M)}
+.charthd .dot{width:9px;height:9px;border-radius:50%;background:#F0B90B;box-shadow:0 0 12px rgba(240,185,11,.9);animation:dot 1.6s ease-in-out infinite}
+.chart iframe{display:block;width:100%;height:600px;border:0;border-radius:18px;background:#0a0a0b}
+@media (max-width:700px){.chart iframe{height:450px}.chartbox{padding:6px;border-radius:20px}}
 
 footer{padding:70px 0 50px;background:#030303;border-top:1px solid rgba(240,185,11,.2);text-align:center}
 footer .fb{display:inline-flex;align-items:center;gap:12px}
@@ -438,7 +444,7 @@ footer{background:#020202;border-top:1px solid rgba(240,185,11,.35)}
   <div class="in">
     <a class="brand" href="#top" aria-label="Justice for Liang Jie Cai home"><img src="logo-512.jpg" width="40" height="40" alt=""><b>$<span class="cjk">梁杰才</span></b></a>
     <nav class="nav" id="nav" aria-label="Sections">
-      <a href="#story">Story</a><a href="#ledger">Donations</a><a href="#gallery">Gallery</a><a href="#voices">Voices</a><a href="#vigil">Vigil</a><a href="#token">Token</a><a href="#buy">Buy</a>
+      <a href="#story">Story</a><a href="#ledger">Donations</a><a href="#gallery">Gallery</a><a href="#voices">Voices</a><a href="#chart">Chart</a><a href="#token">Token</a><a href="#buy">Buy</a>
     </nav>
     <a class="btn sm" data-link="buy" href="#buy"><span class="lbl">Buy</span><em class="chip" data-chip hidden></em></a>
     <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
@@ -581,46 +587,16 @@ footer{background:#020202;border-top:1px solid rgba(240,185,11,.35)}
   </div>
 </section>
 
-<!-- ================= VIGIL (interactive) ================= -->
+<!-- ================= LIVE CHART ================= -->
 <div class="divider" aria-hidden="true"></div>
-<section class="vigil" id="vigil" aria-labelledby="vigil-h">
+<section class="chart" id="chart" aria-labelledby="chart-h" hidden>
   <div class="wrap">
-    <div class="sh rv"><span class="kick">Online vigil</span><h2 id="vigil-h" class="gt">Light one. Tip the scales.</h2><p class="sub">Small things you can do right now. Then go share it.</p></div>
-    <div class="play">
-      <div class="panel rv">
-        <h3>Light a candle</h3>
-        <p class="s">Every tap lights a candle on the wall. It's saved on this device.</p>
-        <div class="wall" id="wall" aria-live="polite"></div>
-        <div class="msgs" id="cmsg"></div>
-        <div class="prow">
-          <button class="btn" id="light" type="button">🕯️ Light a candle</button>
-          <div class="cnt"><span id="ccount">0</span><small>candles lit here</small></div>
-          <a class="btn ghost sm" id="sharex" href="#" target="_blank" rel="noopener">Share on X</a>
-        </div>
-      </div>
-      <div class="panel rv">
-        <h3>Tip the scales of justice</h3>
-        <p class="s">Grief weighs a lot. Tap the scales to add coins to the justice side.</p>
-        <svg class="scale" id="scale" viewBox="0 0 360 280" role="button" tabindex="0" aria-label="Add a coin to the justice side">
-          <defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset=".5" stop-color="#F0B90B"/><stop offset="1" stop-color="#a8761f"/></linearGradient></defs>
-          <rect x="174" y="60" width="12" height="180" rx="4" fill="url(#sg)"/><path d="M120 262h120l-16-22h-88z" fill="url(#sg)"/><circle cx="180" cy="56" r="12" fill="url(#sg)"/>
-          <g class="beam" id="beam">
-            <rect x="40" y="66" width="280" height="9" rx="4" fill="url(#sg)"/>
-            <g class="pan" id="panL"><path d="M60 72 28 160M60 72l32 88" stroke="#e6b84c" stroke-width="2"/><path d="M14 160h92c-6 22-24 30-46 30s-40-8-46-30z" fill="url(#sg)"/><text x="60" y="150" text-anchor="middle" font-size="26">💔</text></g>
-            <g class="pan" id="panR"><path d="M300 72l-32 88M300 72l32 88" stroke="#e6b84c" stroke-width="2"/><path d="M254 160h92c-6 22-24 30-46 30s-40-8-46-30z" fill="url(#sg)"/><g id="coins"></g></g>
-          </g>
-        </svg>
-        <div class="bal" id="bal">Tap to add a coin · 0 / 8</div>
-      </div>
+    <div class="sh rv"><span class="kick">Live chart</span><h2 id="chart-h" class="gt">DexScreener Live</h2><p class="sub"><span class="cjk">$梁杰才</span> on <span data-cfg="chainName">BNB Chain</span>. Real-time price, liquidity and trades from DexScreener.</p></div>
+    <div class="chartbox rv z">
+      <div class="charthd"><span class="dot"></span><b>LIVE</b><span class="ca-mini" data-ca-short>0xcomingsoon</span></div>
+      <iframe id="chartframe" title="DexScreener live chart" loading="lazy" allowtransparency="true"></iframe>
     </div>
-    <div class="panel card2 rv">
-      <h3>Make a tribute card</h3>
-      <p class="s">Write a line, download a square card, post it with <span class="cjk">#加密向善</span>.</p>
-      <input id="tin" maxlength="60" value="He should have made it home." aria-label="Tribute message">
-      <div class="chips"><button type="button">Rest in peace, Chef</button><button type="button">Justice for Liang Jie Cai</button><button type="button">愿你安息</button><button type="button">Everybody gets home</button><button type="button">加密向善</button></div>
-      <canvas class="cv" id="cv" width="1080" height="1080" aria-label="Tribute card preview"></canvas>
-      <div class="brow"><button class="btn" id="tdl" type="button">Download card</button></div>
-    </div>
+    <div class="brow"><a class="btn" data-link="chart" href="#chart"><span class="lbl">Open on DexScreener</span><em class="chip" data-chip hidden></em></a></div>
   </div>
 </section>
 
@@ -633,7 +609,6 @@ footer{background:#020202;border-top:1px solid rgba(240,185,11,.35)}
       <div class="stat rv z"><small>Ticker</small><b class="cjk">梁杰才</b></div>
       <div class="stat rv z"><small>Chain</small><b data-cfg="chainName">BNB Chain</b></div>
       <div class="stat rv z"><small>Supply</small><b data-cfg="supplyFmt">1,000,000,000</b></div>
-      <div class="stat rv z"><small>DEX</small><b data-cfg="dexName">PancakeSwap</b></div>
     </div>
     <div class="cawrap rv"><div class="ca soon" data-copy role="group" aria-label="Contract address"><small>CA</small><code data-ca-full>0xcomingsoon</code><button class="cp" type="button"><span data-copy-label>COPY</span></button></div></div>
   </div>
@@ -658,9 +633,6 @@ footer{background:#020202;border-top:1px solid rgba(240,185,11,.35)}
   </div>
 </section>
 
-<section class="chart" id="chart" aria-labelledby="chart-h" hidden>
-  <div class="wrap"><div class="sh"><h2 id="chart-h" class="gt">Live chart</h2></div><iframe id="chartframe" title="Live chart" loading="lazy"></iframe></div>
-</section>
 </main>
 
 <footer>
@@ -918,75 +890,12 @@ $$("[data-tape]").forEach(t => { const one = t.dataset.tape.split("|").map(s => 
   lb.addEventListener("touchend", e => { if (x0 == null) return; const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 50) show(cur + (d < 0 ? 1 : -1)); x0 = null; });
 })();
 
-/* bursts */
-function burst(x, y, txt) {
-  for (let i = 0; i < 8; i++) { const s = document.createElement("span"); s.className = "burst"; s.textContent = txt || ["✦", "🕯️", "❤", "✧"][i % 4];
-    s.style.left = x + "px"; s.style.top = y + "px"; const a = Math.random() * Math.PI * 2, r = 50 + Math.random() * 70;
-    s.style.setProperty("--x", Math.cos(a) * r + "px"); s.style.setProperty("--y", (Math.sin(a) * r - 40) + "px"); document.body.appendChild(s); setTimeout(() => s.remove(), 1300); }
-}
-
-/* candle wall */
-(function () {
-  const wall = $("#wall"), cnt = $("#ccount"), msg = $("#cmsg"), KEY = "ljc_candles";
-  const lines = ["Rest in peace, Chef.", "梁杰财，愿你安息。", "He should have made it home.", "For his son. For his mother.", "加密向善 · crypto for good", "Everybody deserves to get home."];
-  let n = 0; try { n = Math.min(+localStorage.getItem(KEY) || 0, 999); } catch (_) {}
-  const cap = () => innerWidth < 600 ? 40 : 70;
-  function add(anim) { if (wall.children.length >= cap()) wall.firstElementChild.remove(); const c = document.createElement("i"); c.className = "c"; if (!anim) c.style.animation = "flick 2.4s ease-in-out infinite alternate"; wall.appendChild(c); }
-  for (let i = 0; i < Math.min(n, cap()); i++) add(false);
-  if (n === 0) for (let i = 0; i < 3; i++) add(false);
-  cnt.textContent = n;
-  $("#light").addEventListener("click", e => { n++; try { localStorage.setItem(KEY, n); } catch (_) {} cnt.textContent = n; add(true); msg.textContent = lines[n % lines.length]; const r = e.currentTarget.getBoundingClientRect(); burst(r.left + r.width / 2, r.top); });
-  const txt = encodeURIComponent("I lit a candle for Liang Jie Cai 🕯️ He should have made it home. #加密向善 #JusticeForLiangJieCai");
-  $("#sharex").href = "https://x.com/intent/post?text=" + txt + "&url=" + encodeURIComponent(location.href.split("#")[0]);
-})();
-
-/* scales */
-(function () {
-  const svg = $("#scale"), beam = $("#beam"), L = $("#panL"), Rr = $("#panR"), coins = $("#coins"), bal = $("#bal"), MAX = 8; let k = 0;
-  function set() { const ang = -14 + (k / MAX) * 14; beam.style.transform = "rotate(" + (-ang) + "deg)"; [L, Rr].forEach(p => p.style.transform = "rotate(" + ang + "deg)"); 
-    L.style.transformOrigin = "60px 72px"; Rr.style.transformOrigin = "300px 72px";
-    bal.textContent = k >= MAX ? "Balanced. Justice for Liang Jie Cai." : "Tap to add a coin · " + k + " / " + MAX; bal.classList.toggle("ok", k >= MAX); }
-  function add(e) {
-    if (k >= MAX) { k = 0; coins.innerHTML = ""; set(); return; }
-    const c = document.createElementNS("http://www.w3.org/2000/svg", "circle"); c.setAttribute("cx", 272 + (k % 4) * 18); c.setAttribute("cy", 152 - Math.floor(k / 4) * 13); c.setAttribute("r", 9); c.setAttribute("fill", "#ffd76a"); c.setAttribute("stroke", "#a8761f"); c.setAttribute("stroke-width", "2"); coins.appendChild(c);
-    k++; set(); const r = svg.getBoundingClientRect(); if (k >= MAX) { burst(r.left + r.width / 2, r.top + r.height / 3, "⚖️"); toast("Balanced. Justice for Liang Jie Cai."); }
-  }
-  svg.addEventListener("click", add); svg.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); add(); } });
-  set();
-})();
-
-/* tribute card */
-(function () {
-  const cv = $("#cv"), cx = cv.getContext("2d"), inp = $("#tin"), W = 1080;
-  const face = new Image(); face.src = "face.webp"; const scales = new Image(); scales.src = "icon-scales.svg";
-  function wrap(t, max) { const w = t.split(/\s+/), out = []; let l = ""; w.forEach(x => { const s = l ? l + " " + x : x; if (cx.measureText(s).width > max && l) { out.push(l); l = x; } else l = s; }); if (l) out.push(l); if (out.length === 1 && cx.measureText(out[0]).width > max) { /* CJK */ const ch = [...out[0]], o = []; let q = ""; ch.forEach(c => { if (cx.measureText(q + c).width > max) { o.push(q); q = c; } else q += c; }); o.push(q); return o; } return out; }
-  function draw() {
-    const g = cx.createLinearGradient(0, 0, 0, W); g.addColorStop(0, "#0c0c0e"); g.addColorStop(.6, "#1a1405"); g.addColorStop(1, "#241a02"); cx.fillStyle = g; cx.fillRect(0, 0, W, W);
-    const rg = cx.createRadialGradient(540, 360, 20, 540, 360, 520); rg.addColorStop(0, "rgba(255,205,110,.55)"); rg.addColorStop(1, "rgba(255,205,110,0)"); cx.fillStyle = rg; cx.fillRect(0, 0, W, W);
-    for (let i = 0; i < 9; i++) { cx.fillStyle = "rgba(250,232,200," + (.5 + (i % 3) * .15) + ")"; cx.beginPath(); cx.ellipse(i * 140 - 30, 1060 - (i % 2) * 30, 180, 90, 0, 0, Math.PI * 2); cx.fill(); }
-    if (face.complete && face.naturalWidth) { cx.save(); cx.beginPath(); cx.arc(540, 370, 210, 0, Math.PI * 2); cx.closePath(); cx.clip(); cx.drawImage(face, 540 - 210, 370 - 220, 420, 440); cx.restore(); }
-    cx.lineWidth = 6; cx.strokeStyle = "#F0B90B"; cx.shadowColor = "rgba(255,205,110,.9)"; cx.shadowBlur = 30; cx.beginPath(); cx.arc(540, 370, 212, 0, Math.PI * 2); cx.stroke();
-    cx.lineWidth = 10; cx.strokeStyle = "#fff2c4"; cx.beginPath(); cx.ellipse(540, 140, 150, 30, 0, 0, Math.PI * 2); cx.stroke(); cx.shadowBlur = 0;
-    const tg = cx.createLinearGradient(0, 640, 0, 760); tg.addColorStop(0, "#fff6d2"); tg.addColorStop(.5, "#ffe08a"); tg.addColorStop(1, "#c8942f");
-    cx.textAlign = "center"; cx.textBaseline = "middle"; cx.fillStyle = tg; cx.shadowColor = "rgba(255,200,100,.6)"; cx.shadowBlur = 20;
-    cx.font = "800 46px Cinzel, serif"; cx.fillText("JUSTICE FOR LIANG JIE CAI", 540, 650); cx.shadowBlur = 0;
-    const msg = (inp.value || "").trim() || "He should have made it home."; cx.fillStyle = "#fffaf0"; cx.font = "700 58px Cinzel, 'Noto Serif SC', serif";
-    const ls = wrap(msg, 900).slice(0, 3); ls.forEach((l, i) => cx.fillText(l, 540, 750 + i * 70 - (ls.length - 1) * 20));
-    cx.font = "700 30px 'Noto Serif SC', serif"; cx.fillStyle = "#ffe08a"; cx.fillText("$梁杰才  ·  #加密向善", 540, 1010);
-    if (scales.complete && scales.naturalWidth) cx.drawImage(scales, 490, 560, 100, 90);
-  }
-  inp.addEventListener("input", draw);
-  $$(".card2 .chips button").forEach(b => b.addEventListener("click", () => { inp.value = b.textContent; draw(); }));
-  $("#tdl").addEventListener("click", () => { draw(); try { const a = document.createElement("a"); a.download = "ljc-tribute.png"; a.href = cv.toDataURL("image/png"); a.click(); toast("Card saved. Post it with #加密向善"); } catch (_) { toast("Open the site over http(s) to download."); } });
-  face.onload = draw; scales.onload = draw; (document.fonts && document.fonts.load ? document.fonts.load("800 46px Cinzel") : Promise.resolve()).then(draw); draw();
-})();
-
 /* ===== spectacle FX ===== */
 (function(){
   const RM=matchMedia("(prefers-reduced-motion: reduce)").matches, fine=matchMedia("(hover:hover) and (pointer:fine)").matches;
   // coin bursts
   window.coins=function(x,y,n){ if(RM) return; n=n||14; for(let i=0;i<n;i++){const c=document.createElement("i");c.className="coin";c.style.left=x-9+"px";c.style.top=y-9+"px";const a=Math.random()*Math.PI*2,r=60+Math.random()*110;c.style.setProperty("--x",Math.cos(a)*r+"px");c.style.setProperty("--y",(Math.sin(a)*r-60)+"px");c.style.setProperty("--r",(Math.random()*720-360)+"deg");document.body.appendChild(c);setTimeout(()=>c.remove(),1200);} };
-  document.addEventListener("click",e=>{const b=e.target.closest(".btn,[data-copy] .cp,#scale");if(b){coins(e.clientX||innerWidth/2,e.clientY||innerHeight/2,b.matches(".cp")?22:14);}});
+  document.addEventListener("click",e=>{const b=e.target.closest(".btn,[data-copy] .cp");if(b){coins(e.clientX||innerWidth/2,e.clientY||innerHeight/2,b.matches(".cp")?22:14);}});
   // cursor glow
   const g=document.getElementById("cglow"); if(fine&&!RM){let tx=0,ty=0,x=0,y=0;addEventListener("pointermove",e=>{tx=e.clientX;ty=e.clientY},{passive:true});(function f(){x+=(tx-x)*.18;y+=(ty-y)*.18;g.style.transform="translate("+x+"px,"+y+"px)";requestAnimationFrame(f)})();} else g.remove();
   // tilt
